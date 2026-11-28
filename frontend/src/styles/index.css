@@ -1,0 +1,226 @@
+/* Entry stylesheet. @import rules must come before any other rule. */
+@import './base.css';
+@import './layout.css';
+@import './components.css';
+@import './pages.css';
+
+/* ---------------------------------------------------------------------------
+   Design tokens.
+   Light is the default. Dark applies when <html data-theme="dark"> is set
+   (see the inline script in index.html and hooks/useTheme.js), and — as a
+   no-JS fallback — when the system prefers dark and the user has not
+   explicitly chosen light.
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --brand: #0ea5e9;
+  --brand-600: #0284c7;
+  --brand-700: #0369a1;
+  --brand-50: #f0f9ff;
+  --brand-100: #e0f2fe;
+  --brand-solid: #0ea5e9;
+  --brand-solid-hover: #0284c7;
+  --on-brand: #ffffff;
+  --brand-gradient: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+  --brand-gradient-h: linear-gradient(90deg, #0ea5e9 0%, #0284c7 100%);
+
+  /* Neutrals */
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --subtle: #94a3b8;
+  --line: #e2e8f0;
+  --line-soft: #f1f5f9;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-translucent: rgb(255 255 255 / 0.85);
+  --row-hover: #fafcff;
+  --input-border: #cbd5e1;
+  --panel-bg: linear-gradient(135deg, rgb(224 242 254 / 0.6) 0%, rgb(240 249 255 / 0.6) 100%);
+
+  /* Status */
+  --success: #16a34a;
+  --success-bg: #dcfce7;
+  --success-solid: #16a34a;
+  --success-solid-hover: #15803d;
+  --warning: #d97706;
+  --warning-bg: #fef3c7;
+  --danger: #dc2626;
+  --danger-bg: #fee2e2;
+  --danger-border: #fecaca;
+  --info: #0284c7;
+  --info-bg: #e0f2fe;
+
+  /* Alerts */
+  --alert-error-fg: #991b1b;
+  --alert-error-bg: #fef2f2;
+  --alert-error-border: #fecaca;
+  --alert-success-fg: #166534;
+  --alert-success-bg: #f0fdf4;
+  --alert-success-border: #bbf7d0;
+  --alert-info-fg: #0369a1;
+  --alert-info-bg: #f0f9ff;
+  --alert-info-border: #bae6fd;
+
+  /* Badges */
+  --badge-ok-fg: #15803d;
+  --badge-ok-bg: var(--success-bg);
+  --badge-warn-fg: #b45309;
+  --badge-warn-bg: var(--warning-bg);
+  --badge-bad-fg: #b91c1c;
+  --badge-bad-bg: var(--danger-bg);
+  --badge-owner-fg: #7c3aed;
+  --badge-owner-bg: #ede9fe;
+  --badge-admin-fg: #ffffff;
+  --badge-admin-bg: var(--ink);
+
+  /* Focus */
+  --focus-ring: 0 0 0 4px rgb(14 165 233 / 0.15);
+  --focus-outline: rgb(14 165 233 / 0.35);
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05);
+  --shadow: 0 4px 16px rgb(15 23 42 / 0.06);
+  --shadow-lg: 0 20px 48px rgb(15 23 42 / 0.16);
+
+  /* Metrics */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --sidebar-width: 260px;
+  --topbar-height: 68px;
+  --transition: 0.18s ease;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --brand: #38bdf8;
+  --brand-600: #7dd3fc;
+  --brand-700: #bae6fd;
+  --brand-50: #0f2739;
+  --brand-100: #13344b;
+  --brand-solid: #0369a1;
+  --brand-solid-hover: #0284c7;
+  --brand-gradient: linear-gradient(135deg, #0284c7 0%, #075985 100%);
+  --brand-gradient-h: linear-gradient(90deg, #0369a1 0%, #075985 100%);
+
+  --ink: #e8eef7;
+  --ink-2: #cbd6e6;
+  --muted: #94a3b8;
+  --subtle: #6d7c93;
+  --line: #273349;
+  --line-soft: #1c2438;
+  --bg: #0a1120;
+  --surface: #121b2c;
+  --surface-translucent: rgb(18 27 44 / 0.85);
+  --row-hover: #18233a;
+  --input-border: #2e3b55;
+  --panel-bg: linear-gradient(135deg, rgb(56 189 248 / 0.09) 0%, rgb(56 189 248 / 0.03) 100%);
+
+  --success: #4ade80;
+  --success-bg: #123524;
+  --success-solid: #15803d;
+  --success-solid-hover: #166534;
+  --warning: #fbbf24;
+  --warning-bg: #3a2a0c;
+  --danger: #f87171;
+  --danger-bg: #3b1616;
+  --danger-border: #7f1d1d;
+  --info: #38bdf8;
+  --info-bg: #10293d;
+
+  --alert-error-fg: #fca5a5;
+  --alert-error-bg: #2d1416;
+  --alert-error-border: #7f1d1d;
+  --alert-success-fg: #86efac;
+  --alert-success-bg: #10291d;
+  --alert-success-border: #166534;
+  --alert-info-fg: #bae6fd;
+  --alert-info-bg: #0f2739;
+  --alert-info-border: #0c4a6e;
+
+  --badge-ok-fg: #86efac;
+  --badge-warn-fg: #fcd34d;
+  --badge-bad-fg: #fca5a5;
+  --badge-owner-fg: #c4b5fd;
+  --badge-owner-bg: #2b2348;
+  --badge-admin-fg: #0a1120;
+
+  --focus-ring: 0 0 0 4px rgb(56 189 248 / 0.22);
+  --focus-outline: rgb(56 189 248 / 0.45);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow: 0 6px 20px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 24px 60px rgb(0 0 0 / 0.6);
+}
+
+/* No-JS fallback: mirrors the dark block above. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --brand: #38bdf8;
+    --brand-600: #7dd3fc;
+    --brand-700: #bae6fd;
+    --brand-50: #0f2739;
+    --brand-100: #13344b;
+    --brand-solid: #0369a1;
+    --brand-solid-hover: #0284c7;
+    --brand-gradient: linear-gradient(135deg, #0284c7 0%, #075985 100%);
+    --brand-gradient-h: linear-gradient(90deg, #0369a1 0%, #075985 100%);
+
+    --ink: #e8eef7;
+    --ink-2: #cbd6e6;
+    --muted: #94a3b8;
+    --subtle: #6d7c93;
+    --line: #273349;
+    --line-soft: #1c2438;
+    --bg: #0a1120;
+    --surface: #121b2c;
+    --surface-translucent: rgb(18 27 44 / 0.85);
+    --row-hover: #18233a;
+    --input-border: #2e3b55;
+    --panel-bg: linear-gradient(135deg, rgb(56 189 248 / 0.09) 0%, rgb(56 189 248 / 0.03) 100%);
+
+    --success: #4ade80;
+    --success-bg: #123524;
+    --success-solid: #15803d;
+    --success-solid-hover: #166534;
+    --warning: #fbbf24;
+    --warning-bg: #3a2a0c;
+    --danger: #f87171;
+    --danger-bg: #3b1616;
+    --danger-border: #7f1d1d;
+    --info: #38bdf8;
+    --info-bg: #10293d;
+
+    --alert-error-fg: #fca5a5;
+    --alert-error-bg: #2d1416;
+    --alert-error-border: #7f1d1d;
+    --alert-success-fg: #86efac;
+    --alert-success-bg: #10291d;
+    --alert-success-border: #166534;
+    --alert-info-fg: #bae6fd;
+    --alert-info-bg: #0f2739;
+    --alert-info-border: #0c4a6e;
+
+    --badge-ok-fg: #86efac;
+    --badge-warn-fg: #fcd34d;
+    --badge-bad-fg: #fca5a5;
+    --badge-owner-fg: #c4b5fd;
+    --badge-owner-bg: #2b2348;
+    --badge-admin-fg: #0a1120;
+
+    --focus-ring: 0 0 0 4px rgb(56 189 248 / 0.22);
+    --focus-outline: rgb(56 189 248 / 0.45);
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow: 0 6px 20px rgb(0 0 0 / 0.45);
+    --shadow-lg: 0 24px 60px rgb(0 0 0 / 0.6);
+  }
+}
