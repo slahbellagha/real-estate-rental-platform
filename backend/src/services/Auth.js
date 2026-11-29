@@ -69,9 +69,12 @@ export const register = async (body) => {
     throw error;
   }
 
+  // Upsert, not insert: a trigger on auth.users in the live database already creates a
+  // default profile (email prefix as name, always "client"). Overwrite it with the
+  // validated name and role so owners are not registered as clients.
   const { error: profileError } = await db
     .from('utilisateur')
-    .insert({ uuid: data.user.id, nom: name, email, type: toDbRole(role) });
+    .upsert({ uuid: data.user.id, nom: name, email, type: toDbRole(role) }, { onConflict: 'uuid' });
 
   if (profileError) {
     // Roll back so the email is not left registered without a profile.
